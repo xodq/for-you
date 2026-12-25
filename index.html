@@ -137,6 +137,8 @@ body.edit #back,body.edit #card,body.edit #front,body.edit #page{display:none}
 body.edit[data-view=env] #front{display:block}
 body.edit[data-view=page] #card,body.edit[data-view=page] #page{display:block}
 #backEdit{position:fixed;z-index:20;top:10px;left:10px;border:0;border-radius:10px;padding:10px 14px;background:#fff;color:#3c2029;font:15px system-ui,sans-serif}
+.tap{position:fixed;z-index:15;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;fill:none;stroke:#3f7fe0;stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #fff);animation:tap 1.1s ease-out forwards}
+@keyframes tap{0%{opacity:0;transform:rotate(var(--r)) scale(.4)}18%{opacity:1;transform:rotate(var(--r)) scale(1.1)}35%{opacity:1;transform:rotate(var(--r)) scale(1)}100%{opacity:0;transform:rotate(var(--r)) scale(1)}}
 @media (prefers-reduced-motion:reduce){#snow img{display:none}#seal[id]>*,.st.f>*{animation:none}}
 </style>
 </head>
@@ -682,6 +684,18 @@ if(editing){
     $('msg').textContent='saved to your downloads as index.html';
   };
   view('env');
+}
+if(!editing){
+  let n=0;
+  addEventListener('pointerup',e=>{
+    const t=document.createElement('div');
+    t.innerHTML='<svg class="tap" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 31c-8 0-16 9-16 17 0 6 5 8 9 7 3-1 5-1.500 7-1.500s4 .5 7 1.500c4 1 9-1 9-7 0-8-8-17-16-17z"/><ellipse cx="11" cy="29" rx="5" ry="7" transform="rotate(-25 11 29)"/><ellipse cx="24" cy="16" rx="5.500" ry="8" transform="rotate(-8 24 16)"/><ellipse cx="40" cy="16" rx="5.500" ry="8" transform="rotate(8 40 16)"/><ellipse cx="53" cy="29" rx="5" ry="7" transform="rotate(25 53 29)"/></svg>';
+    const v=t.firstChild;
+    v.style.left=e.clientX+'px';v.style.top=e.clientY+'px';
+    v.style.setProperty('--r',(n++%2?1:-1)*(8+Math.random()*14)+'deg');
+    v.onanimationend=()=>v.remove();
+    document.body.append(v);
+  });
 }
 </script>
 </body>
